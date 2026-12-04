@@ -1,3 +1,10 @@
 git add Datei
 git commit -m "text"
 git push
+
+gi status
+git pull
+
+
+cd ipt-3-raji   
+git status
