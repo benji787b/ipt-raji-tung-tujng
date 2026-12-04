@@ -25,18 +25,19 @@
   const buy = $("[data-buy]");
   const sell = $("[data-sell]");
 
-  let account = { balance: 1200, holdings: {} };
+  let account = { balance: SharedBalance.get(), holdings: {} };
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved && Number.isFinite(saved.balance) && saved.balance >= 0 &&
-        saved.holdings && typeof saved.holdings === "object") {
-      account = {
-        balance: saved.balance,
-        holdings: Object.fromEntries(Object.entries(saved.holdings).filter(
+    if (saved && saved.holdings && typeof saved.holdings === "object") {
+      if (localStorage.getItem("guthaben") === null &&
+          Number.isFinite(saved.balance) && saved.balance >= 0) {
+        account.balance = saved.balance;
+        SharedBalance.set(account.balance);
+      }
+      account.holdings = Object.fromEntries(Object.entries(saved.holdings).filter(
           ([, h]) => h && Number.isFinite(h.amount) && h.amount > 0 &&
             Number.isFinite(h.avgBuyPrice) && h.avgBuyPrice > 0
-        ))
-      };
+      ));
     }
   } catch {}
 
@@ -80,6 +81,11 @@
     sell.disabled = !valid || !holding || qty > holding.amount;
   }
 
+  window.addEventListener("sharedbalancechange", (event) => {
+    account.balance = event.detail.balance;
+    renderAccount();
+  });
+
   function trade(isBuy) {
     const coin = selected();
     const qty = amount();
@@ -105,7 +111,10 @@
     }
 
     let saved = true;
-    try { localStorage.setItem(storageKey, JSON.stringify(account)); } catch { saved = false; }
+    try {
+      SharedBalance.set(account.balance);
+      localStorage.setItem(storageKey, JSON.stringify({ holdings: account.holdings }));
+    } catch { saved = false; }
     amountInput.value = "";
     renderAccount();
     message(
