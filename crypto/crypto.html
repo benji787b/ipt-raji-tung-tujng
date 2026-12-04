@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto-CHIP</title>
+    <link rel="stylesheet" href="crypto.css">
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="left-group">
+            <a href="Gambling.html" class="home-link">Home</a>
+            <a href="casino.html" class="Casino-button">Casino</a>
+        </div>
+        <div class="guthaben-group">
+            <span class="guthaben-label">Guthaben:</span>
+            <span class="guthaben-value" id="guthabenAnzeige">1'200.00 CHF</span>
+        </div>
+    </div>
+
+    <div class="title">
+        <h1 class="title-span">Crypto</h1>
+    </div>
+
+    <div class="kurs-box">
+        <h2 class="kurs-title">Kurse:</h2>
+    </div>
+
+    <div class="haupt-wrapper">
+        <section class="kurs-section">
+            <div id="coinButtons"></div>
+            <p class="kurs-preis" id="kursPreis"></p>
+            <canvas id="chart" width="940" height="400"></canvas>
+            <p class="status" id="status"></p>
+        </section>
+
+        <section class="kauf-section">
+            <p class="platzhalter-text">wähle einen Kurs</p>
+        </section>
+    </div>
+
+    <div class="button-back">
+        <button id="backtotop">↑</button>
+    </div>
+
+    <script src="crypto.js"></script>
+</body>
+</html>
