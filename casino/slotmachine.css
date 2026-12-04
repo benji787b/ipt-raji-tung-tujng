@@ -1,0 +1,516 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: #0a0a14;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== Topbar ===== */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #17172a;
+    border-bottom: 5px solid #ffd700;
+    padding: 1.4rem 3rem;
+    font-size: 1.2rem;
+}
+
+.left-group {
+    display: flex;
+    gap: 2rem;
+}
+
+.guthaben-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.home-link, .Casino-button {
+    color: #ffd700;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.guthaben-label {
+    color: #ffd700;
+    font-weight: 500;
+}
+
+.guthaben-value {
+    color: #4ade80;
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+/* ===== Titel ===== */
+.title {
+    text-align: center;
+    padding: 2rem 0 1rem;
+}
+
+.title-span {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #ffd700;
+    letter-spacing: -1px;
+    margin: 0;
+}
+
+/* ===== Slotmachine (alle Klassen mit sm- Präfix, damit nichts kollidiert) ===== */
+
+.sm-page {
+    --sm-gold: #e2b85c;
+    --sm-gold-dark: #b88a3a;
+    --sm-bg-1: #0d1424;
+    --sm-bg-2: #090e1a;
+    --sm-line: rgba(255, 255, 255, 0.07);
+    --sm-text: #e6e9f0;
+    --sm-muted: #6f7e95;
+    --sm-green: #19d98b;
+    --sm-red: #ff4d6d;
+
+    padding: 2.5rem 1.5rem 4rem;
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    color: var(--sm-text);
+}
+
+.sm-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: stretch;
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.sm-panel {
+    flex: 1 1 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: 1.6rem 1.8rem;
+    background: linear-gradient(180deg, var(--sm-bg-1), var(--sm-bg-2));
+    border: 1px solid var(--sm-line);
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.sm-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sm-muted);
+}
+
+/* ===== Walzen ===== */
+.sm-machine {
+    display: flex;
+    justify-content: center;
+    padding: 0.6rem 0;
+}
+
+.sm-reels-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(226, 184, 92, 0.35);
+    background: linear-gradient(180deg, #151107, #0a0d16 40%, #0a0d16 60%, #151107);
+    box-shadow: inset 0 0 30px rgba(226, 184, 92, 0.08), 0 0 40px rgba(226, 184, 92, 0.06);
+}
+
+.sm-reels {
+    --sm-sym-size: 2.1rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.sm-reel {
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.sm-cell {
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--sm-sym-size);
+    border-radius: 8px;
+    border: 1px solid var(--sm-line);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(255, 255, 255, 0.035) 50%, rgba(0, 0, 0, 0.55));
+    overflow: hidden;
+}
+
+/* Mittellinie mit Rauten an den Enden */
+.sm-midline {
+    position: absolute;
+    left: -16px;
+    right: -16px;
+    top: 50%;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(226, 184, 92, 0), rgba(226, 184, 92, 0.75) 12%, rgba(226, 184, 92, 0.75) 88%, rgba(226, 184, 92, 0));
+}
+
+.sm-midline::before,
+.sm-midline::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    background: var(--sm-gold);
+    transform: rotate(45deg);
+}
+
+.sm-midline::before { left: 0; }
+.sm-midline::after  { right: 0; }
+
+/* Gewinnlinien (SVG-Overlay, deckt exakt das Walzenraster ab) */
+.sm-lines {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+    pointer-events: none;
+}
+
+.sm-lines polyline {
+    fill: none;
+    stroke: #f3d27a;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 4px rgba(243, 210, 122, 0.9));
+    animation: sm-fade 0.35s ease;
+}
+
+/* ===== Symbole (Größe über font-size der Umgebung) ===== */
+.sm-sym {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    user-select: none;
+}
+
+.sm-diamond {
+    color: var(--sm-gold);
+    text-shadow: 0 0 14px rgba(226, 184, 92, 0.55);
+}
+
+.sm-seven {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.25em;
+    color: #b3202f;
+    text-shadow: 0 0 12px rgba(179, 32, 47, 0.45);
+}
+
+.sm-crown {
+    font-size: 1.1em;
+    color: var(--sm-gold);
+}
+
+.sm-bar {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 700;
+    font-size: 0.5em;
+    letter-spacing: 0.12em;
+    color: #e6c27a;
+    padding: 0.15em 0.5em;
+    border-top: 2px solid #e6c27a;
+    border-bottom: 2px solid #e6c27a;
+}
+
+.sm-chipsym {
+    width: 1.15em;
+    height: 1.15em;
+    border-radius: 50%;
+    background: #b3202f;
+    box-shadow: 0 0 0 0.05em rgba(0, 0, 0, 0.45), 0 0 12px rgba(179, 32, 47, 0.35);
+}
+
+.sm-chipsym i {
+    width: 0.62em;
+    height: 0.62em;
+    border-radius: 50%;
+    background: #efe3c4;
+    border: 0.05em solid #d5c79f;
+}
+
+.sm-letter {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.2em;
+    color: #e8e2d0;
+}
+
+.sm-letter.sm-dim {
+    color: #8f8a79;
+}
+
+.sm-coin {
+    width: 1.3em;
+    height: 1.3em;
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 700;
+    font-size: 0.8em;
+    color: #d9b45a;
+    border: 0.08em solid #d9b45a;
+    border-radius: 50%;
+}
+
+/* ===== Animationen ===== */
+.sm-reel.sm-spinning .sm-sym {
+    filter: blur(3px);
+    opacity: 0.75;
+    animation: sm-flick 0.12s linear infinite;
+}
+
+.sm-reel.sm-landed .sm-cell {
+    animation: sm-land 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.sm-cell.sm-win {
+    border-color: var(--sm-gold);
+    box-shadow: 0 0 18px rgba(226, 184, 92, 0.45), inset 0 0 14px rgba(226, 184, 92, 0.18);
+    animation: sm-pulse 0.9s ease-in-out 2;
+}
+
+@keyframes sm-flick {
+    from { transform: translateY(-6px); }
+    to   { transform: translateY(6px); }
+}
+
+@keyframes sm-land {
+    from { transform: translateY(-10px); }
+    to   { transform: translateY(0); }
+}
+
+@keyframes sm-pulse {
+    50% { box-shadow: 0 0 28px rgba(226, 184, 92, 0.8), inset 0 0 18px rgba(226, 184, 92, 0.3); }
+}
+
+@keyframes sm-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ===== Nachricht ===== */
+.sm-msg-wrap {
+    display: flex;
+    justify-content: center;
+    min-height: 44px;
+}
+
+.sm-msg {
+    padding: 0.7rem 1.3rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    text-align: center;
+    color: var(--sm-muted);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--sm-line);
+}
+
+.sm-msg.sm-lose {
+    color: var(--sm-red);
+    background: rgba(255, 77, 109, 0.08);
+    border-color: rgba(255, 77, 109, 0.35);
+}
+
+.sm-msg.sm-winmsg {
+    color: var(--sm-green);
+    background: rgba(25, 217, 139, 0.08);
+    border-color: rgba(25, 217, 139, 0.35);
+}
+
+.sm-msg.sm-partial {
+    color: var(--sm-gold);
+    background: rgba(226, 184, 92, 0.08);
+    border-color: rgba(226, 184, 92, 0.35);
+}
+
+/* ===== Verlauf ===== */
+.sm-history {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--sm-line);
+}
+
+.sm-history-icon {
+    color: var(--sm-muted);
+}
+
+.sm-history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.sm-chip {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.75rem;
+    color: var(--sm-muted);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--sm-line);
+    border-radius: 8px;
+}
+
+.sm-chip.pos {
+    color: var(--sm-green);
+    border-color: rgba(25, 217, 139, 0.3);
+}
+
+.sm-chip.neg {
+    color: var(--sm-red);
+    border-color: rgba(255, 77, 109, 0.3);
+}
+
+/* ===== Einsatz ===== */
+.sm-bet-row {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.sm-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.85rem 1rem;
+    font-family: inherit;
+    font-size: 1.1rem;
+    color: var(--sm-text);
+    background: #0f1828;
+    border: 1px solid var(--sm-line);
+    border-radius: 14px;
+    outline: none;
+}
+
+.sm-input:focus {
+    border-color: rgba(226, 184, 92, 0.6);
+}
+
+.sm-quick {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.sm-quick-btn {
+    width: 40px;
+    height: 46px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    color: var(--sm-muted);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--sm-line);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.sm-quick-btn:hover:not(:disabled),
+.sm-quick-btn.active {
+    color: var(--sm-gold);
+    border-color: rgba(226, 184, 92, 0.6);
+}
+
+/* ===== Auszahlungstabelle ===== */
+.sm-paytable {
+    border: 1px solid var(--sm-line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.sm-pay-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.sm-pay-row.sm-top {
+    background: linear-gradient(90deg, rgba(226, 184, 92, 0.1), transparent);
+}
+
+.sm-pay-syms {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.15rem;
+}
+
+.sm-pay-mult {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.sm-m-gold  { color: #f5b301; }
+.sm-m-green { color: var(--sm-green); }
+.sm-m-white { color: #ffffff; }
+
+.sm-pay-foot {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.7rem 1rem;
+    font-size: 0.78rem;
+    color: var(--sm-muted);
+}
+
+.sm-note {
+    margin: 0;
+    font-size: 0.68rem;
+    line-height: 1.5;
+    color: var(--sm-muted);
+}
+
+/* ===== Spin-Button ===== */
+.sm-spin {
+    margin-top: auto;
+    padding: 1.1rem;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: #1a1305;
+    background: linear-gradient(90deg, #e6c47a, var(--sm-gold-dark));
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(184, 138, 58, 0.25);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.sm-spin:hover:not(:disabled) {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.sm-spin:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ===== Mobil ===== */
+@media (max-width: 700px) {
+    .sm-reels { --sm-sym-size: 1.7rem; }
+    .sm-cell { height: 66px; }
+    .sm-panel { padding: 1.2rem; }
+}

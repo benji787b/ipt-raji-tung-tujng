@@ -1,5 +1,5 @@
 // ===== Guthaben =====
-let guthaben = SharedBalance.get();
+let guthaben = parseFloat(localStorage.getItem("guthaben")) || 1200;
 
 const guthabenAnzeige = document.getElementById("guthabenAnzeige");
 const spinBtn = document.getElementById("spinBtn");
@@ -9,13 +9,10 @@ const zahlInput = document.getElementById("zahlInput");
 const wheelInner = document.getElementById("wheelInner");
 
 function guthabenAktualisieren() {
-    SharedBalance.set(guthaben);
+    guthabenAnzeige.textContent = guthaben.toFixed(2) + " CHF";
+    localStorage.setItem("guthaben", guthaben);
 }
 guthabenAktualisieren();
-
-window.addEventListener("sharedbalancechange", (event) => {
-    guthaben = event.detail.balance;
-});
 
 // ===== Echte Reihenfolge auf einem europäischen Roulette-Rad =====
 const wheelOrder = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
