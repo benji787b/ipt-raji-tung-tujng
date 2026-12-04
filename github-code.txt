@@ -1,0 +1,3 @@
+git add Datei
+git commit -m "text"
+git push
