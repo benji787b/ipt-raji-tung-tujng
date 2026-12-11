@@ -26,51 +26,53 @@
     </div>
 
     <main class="sm-page">
-    <div class="sm-layout">
+        <div class="sm-layout">
 
-        <!-- Linke Seite: Walzen -->
-        <section class="sm-panel">
-            <span class="sm-label">Digital Reel System</span>
+            <!-- Linke Seite: Walzen -->
+            <section class="sm-panel">
+                <span class="sm-label">Digital Reel System</span>
 
-            <div class="sm-machine">
-                <div class="sm-reels-wrap">
-                    <div class="sm-reels" id="reels"></div>
-                    <svg class="sm-lines" id="lineOverlay" viewBox="0 0 3 3" preserveAspectRatio="none"></svg>
-                    <div class="sm-midline"></div>
+                <div class="sm-machine">
+                    <div class="sm-reels-wrap">
+                        <div class="sm-reels" id="reels"></div>
+                        <svg class="sm-lines" id="lineOverlay" viewBox="0 0 3 3" preserveAspectRatio="none"></svg>
+                        <div class="sm-midline"></div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="sm-msg-wrap">
-                <div class="sm-msg" id="slotMessage" aria-live="polite">Wähle deinen Einsatz und drehe die Walzen.</div>
-            </div>
-
-            <div class="sm-history">
-                <span class="sm-history-icon">⟲</span>
-                <div class="sm-history-list" id="history"></div>
-            </div>
-        </section>
-
-        <!-- Rechte Seite: Einsatz + Auszahlungen -->
-        <section class="sm-panel">
-            <label class="sm-label" for="betInput">Einsatz (CHF)</label>
-            <div class="sm-bet-row">
-                <input class="sm-input" type="number" id="betInput" value="10" min="1" step="1">
-                <div class="sm-quick">
-                    <button class="sm-quick-btn" data-wert="5">5</button>
-                    <button class="sm-quick-btn" data-wert="10">10</button>
-                    <button class="sm-quick-btn" data-wert="25">25</button>
-                    <button class="sm-quick-btn" data-wert="50">50</button>
+                <div class="sm-msg-wrap">
+                    <div class="sm-msg" id="slotMessage" aria-live="polite">Wähle deinen Einsatz und drehe die Walzen.</div>
                 </div>
-            </div>
 
-            <span class="sm-label">Auszahlungen</span>
-            <div class="sm-paytable" id="paytable"></div>
-            <p class="sm-note">Jede der 3 horizontalen und 2 diagonalen Linien zahlt. Mehrere Linien werden addiert. K und Q zahlen nicht.</p>
+                <div class="sm-history">
+                    <span class="sm-history-icon">⟲</span>
+                    <div class="sm-history-list" id="history"></div>
+                </div>
+            </section>
 
-            <button class="sm-spin" id="spinBtn">SPIN REELS</button>
-        </section>
+            <!-- Rechte Seite: Einsatz + Auszahlungen -->
+            <section class="sm-panel">
+                <label class="sm-label" for="betInput">Einsatz (CHF)</label>
+                <div class="sm-bet-row">
+                    <input class="sm-input" type="number" id="betInput" value="10" min="1" step="1">
+                    <div class="sm-quick">
+                        <button class="sm-quick-btn" data-wert="5">5</button>
+                        <button class="sm-quick-btn" data-wert="10">10</button>
+                        <button class="sm-quick-btn" data-wert="25">25</button>
+                        <button class="sm-quick-btn" data-wert="50">50</button>
+                    </div>
+                </div>
 
-    </div>
-</main> 
+                <span class="sm-label">Auszahlungen</span>
+                <div class="sm-paytable" id="paytable"></div>
+                <p class="sm-note">Jede der 3 horizontalen und 2 diagonalen Linien zahlt. Mehrere Linien werden addiert. K und Q zahlen nicht.</p>
 
+                <button class="sm-spin" id="spinBtn">SPIN REELS</button>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="slotmachine.js"></script>
 </body>
+</html>
