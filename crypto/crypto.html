@@ -7,9 +7,13 @@
   <link rel="stylesheet" href="crypto.css">
 </head>
 <body>
+  <div class="topbar">
+    <a href="../MainSite/Gambling.html" class="home-link">Home</a>
+    <span class="guthaben-value" id="guthabenAnzeige">1'200.00 CHF</span>
+  </div>
+
   <main id="crypto-chip">
     <div class="wrap">
-      <nav class="nav"><a href="../MainSite/Gambling.html">Home</a><a href="../casino/casino.html">Casino</a></nav>
       <header>
         <h1>Crypto-CHIP</h1>
         <p class="muted">Krypto-Handel mit virtuellem Guthaben. Kein echtes Geld.</p>
@@ -28,7 +32,7 @@
             <span data-change></span>
           </div>
           <svg data-chart viewBox="0 0 640 160" preserveAspectRatio="none" role="img" aria-label="Kursverlauf">
-            <polyline data-line fill="none" stroke="#54f5ad" stroke-width="2.5" vector-effect="non-scaling-stroke"></polyline>
+            <polyline data-line fill="none" stroke="#4ade80" stroke-width="2.5" vector-effect="non-scaling-stroke"></polyline>
           </svg>
           <p class="muted" data-chart-note></p>
           <div data-coins aria-label="Coin auswählen"></div>
@@ -45,7 +49,7 @@
           </div>
           <p data-message role="status"></p>
           <dl>
-            <div><dt>Guthaben</dt><dd data-balance data-shared-balance></dd></div>
+            <div><dt>Guthaben</dt><dd data-balance></dd></div>
             <div><dt>Portfolio</dt><dd data-portfolio></dd></div>
             <div><dt>Gesamt</dt><dd data-total></dd></div>
             <div><dt>Bestand</dt><dd data-holding></dd></div>
@@ -55,6 +59,12 @@
       </div>
     </div>
   </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 CryptoChip – Ein Schulprojekt. Kein echtes Geld.</p>
+    <a href="mailto:benjaminphilippe_torospigeon@sluz.ch" class="footer-link">Kontakt</a>
+  </footer>
+
   <script src="../shared-balance.js"></script>
   <script src="crypto.js"></script>
 </body>

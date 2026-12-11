@@ -1,10 +1,10 @@
-body { margin: 0; background: #070c16; }
+body { margin: 0; background: #12121f; }
 #crypto-chip {
   color-scheme: dark;
-  --bg: #070c16; --panel: #111d2d; --border: #30405a;
-  --text: #edf5ff; --muted: #b3c4d8; --green: #54f5ad; --red: #ff9aa5;
+  --bg: #12121f; --panel: #1a1a2e; --border: #2a2a40;
+  --text: #f2f2f2; --muted: #b3b3c6; --green: #4ade80; --red: #ef4444; --gold: #ffd700;
   min-height: 100vh;
-  background: radial-gradient(ellipse at top left, #12372f, transparent 52%), var(--bg);
+  background: var(--bg);
   color: var(--text);
   font: 16px/1.5 system-ui, sans-serif;
   padding: clamp(16px, 4vw, 44px);
@@ -13,7 +13,7 @@ body { margin: 0; background: #070c16; }
 #crypto-chip h1, #crypto-chip h2, #crypto-chip p { margin: 0; }
 #crypto-chip h1 { font-size: clamp(28px, 5vw, 44px); }
 #crypto-chip h2 { font-size: 20px; }
-#crypto-chip a { color: var(--green); text-decoration: none; font-weight: 600; }
+#crypto-chip a { color: var(--gold); text-decoration: none; font-weight: 600; }
 #crypto-chip a:hover { text-decoration: underline; }
 #crypto-chip .muted { color: var(--muted); }
 #crypto-chip .positive { color: var(--green); }
@@ -34,7 +34,7 @@ body { margin: 0; background: #070c16; }
 }
 #crypto-chip button, #crypto-chip input {
   min-height: 44px; padding: 8px 12px; font: inherit; color: inherit;
-  border: 1px solid var(--border); border-radius: 10px; background: #0b1423;
+  border: 1px solid var(--border); border-radius: 10px; background: #12121f;
 }
 #crypto-chip button { cursor: pointer; }
 #crypto-chip button:hover:not(:disabled) { border-color: var(--green); }
@@ -43,14 +43,14 @@ body { margin: 0; background: #070c16; }
 #crypto-chip input { width: 100%; margin-top: 6px; }
 #crypto-chip .actions { display: flex; gap: 8px; margin: 12px 0; }
 #crypto-chip .actions button { flex: 1; }
-#crypto-chip [data-buy] { background: var(--green); color: #072419; font-weight: 700; }
+#crypto-chip [data-buy] { background: #22c55e; border-color: #22c55e; color: #ffffff; font-weight: 700; }
 #crypto-chip [data-sell] { color: var(--red); }
 #crypto-chip .coin {
   width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 12px; align-items: center; text-align: left; margin-top: 6px;
   font-size: 14px; font-variant-numeric: tabular-nums;
 }
-#crypto-chip .coin[aria-pressed="true"] { border-color: var(--green); background: #123329; }
+#crypto-chip .coin[aria-pressed="true"] { border-color: var(--gold); background: #1e1e33; }
 #crypto-chip .coin span:first-child { overflow: hidden; text-overflow: ellipsis; }
 #crypto-chip [data-chart] { display: block; width: 100%; height: 160px; }
 #crypto-chip [data-chart-note], #crypto-chip [data-cost] { font-size: 14px; }
@@ -63,3 +63,21 @@ body { margin: 0; background: #070c16; }
 }
 #crypto-chip dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
 @media (max-width: 730px) { #crypto-chip .grid { grid-template-columns: minmax(0, 1fr); } }
+/* ===== Topbar (wie auf der Home-Seite): Home links, Guthaben rechts ===== */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #17172a; border-bottom: 2px solid #ffd700;
+  padding: 1rem clamp(16px, 4vw, 44px);
+  font: 18px/1.5 system-ui, sans-serif;
+}
+.topbar .home-link { color: #b3b3c6; font-weight: 500; text-decoration: none; }
+.topbar .home-link:hover { color: #ffd700; }
+.topbar .guthaben-value { color: #4ade80; font-weight: 700; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+
+.footer {
+  background: #17172a; border-top: 3px solid #ffd700; color: #b3b3c6;
+  text-align: center; padding: 1.2rem; font: 14px/1.5 system-ui, sans-serif;
+}
+.footer p { margin: 0 0 .3rem; }
+.footer-link { color: #ffd700; text-decoration: none; }
+.footer-link:hover { color: #ffffff; }
